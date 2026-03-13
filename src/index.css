@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg-base: 0 0 0;
+    --color-bg-main: 15 15 15;
+    --color-bg-surface: 20 20 20;
+    --color-bg-surface-light: 28 28 28;
+    --color-accent-primary: 197 163 101;
+    --color-accent-hover: 212 182 126;
+    --color-text-main: 255 255 255;
+    --color-text-muted: 163 163 163;
+    --color-border-main: 197 163 101;
+    --color-text-on-accent: 0 0 0;
+    --color-scrollbar-track: 15 15 15;
+    --color-scrollbar-thumb: 51 51 51;
+    --color-scrollbar-hover: 85 85 85;
+  }
+
+  .theme-dark-blue {
+    --color-bg-base: 11 17 32;
+    --color-bg-main: 15 23 42;
+    --color-bg-surface: 30 41 59;
+    --color-bg-surface-light: 51 65 85;
+    --color-accent-primary: 56 189 248;
+    --color-accent-hover: 125 211 252;
+    --color-text-main: 248 250 252;
+    --color-text-muted: 148 163 184;
+    --color-border-main: 56 189 248;
+    --color-text-on-accent: 15 23 42;
+    --color-scrollbar-track: 15 23 42;
+    --color-scrollbar-thumb: 51 65 85;
+    --color-scrollbar-hover: 71 85 105;
+  }
+
+  .theme-sky-blue {
+    --color-bg-base: 8 47 73;
+    --color-bg-main: 12 74 110;
+    --color-bg-surface: 7 89 133;
+    --color-bg-surface-light: 3 105 161;
+    --color-accent-primary: 56 189 248;
+    --color-accent-hover: 125 211 252;
+    --color-text-main: 255 255 255;
+    --color-text-muted: 186 230 253;
+    --color-border-main: 2 132 199;
+    --color-text-on-accent: 8 47 73;
+    --color-scrollbar-track: 12 74 110;
+    --color-scrollbar-thumb: 7 89 133;
+    --color-scrollbar-hover: 3 105 161;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--color-scrollbar-track));
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--color-scrollbar-thumb));
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--color-scrollbar-hover));
+}
