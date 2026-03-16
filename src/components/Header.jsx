@@ -1,9 +1,33 @@
-import React from 'react';
-import { Globe, Settings, LogOut, Menu, User, Wallet } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Globe, Palette, LogOut, Menu, User, Wallet, Settings } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
+
+const themes = [
+  { value: 'default', label: 'Default' },
+  { value: 'royal-white', label: 'Royal White' },
+  { value: 'midnight-gold', label: 'Midnight Gold' },
+];
 
 const Header = () => {
   const { theme, setTheme } = useTheme();
+  const [showThemeToast, setShowThemeToast] = useState(false);
+  const [toastLabel, setToastLabel] = useState('');
+
+  const cycleTheme = () => {
+    const currentIdx = themes.findIndex((t) => t.value === theme);
+    const nextIdx = (currentIdx + 1) % themes.length;
+    const next = themes[nextIdx];
+    setTheme(next.value);
+    setToastLabel(next.label);
+    setShowThemeToast(true);
+  };
+
+  useEffect(() => {
+    if (showThemeToast) {
+      const timer = setTimeout(() => setShowThemeToast(false), 1500);
+      return () => clearTimeout(timer);
+    }
+  }, [showThemeToast]);
 
   return (
     <header className="w-full">
@@ -23,11 +47,27 @@ const Header = () => {
           </div>
 
           {/* Mobile Header Icons (Hidden on Desktop) */}
-          <div className="flex lg:hidden items-center space-x-2">
+          <div className="flex lg:hidden items-center space-x-2 relative">
             <button className="p-2 border border-casino-gold rounded-lg text-casino-gold hover:bg-casino-gold/10 transition-colors"><Globe size={18} /></button>
-            <button className="p-2 border border-casino-gold rounded-lg text-casino-gold hover:bg-casino-gold/10 transition-colors"><Settings size={18} /></button>
+            
+            {/* Theme Cycler Button */}
+            <button
+              onClick={cycleTheme}
+              className="p-2 border border-casino-gold rounded-lg text-casino-gold hover:bg-casino-gold/10 transition-colors relative"
+              title={`Theme: ${themes.find(t => t.value === theme)?.label}`}
+            >
+              <Palette size={18} />
+            </button>
+
             <button className="p-2 border border-casino-gold rounded-lg text-casino-gold hover:bg-casino-gold/10 transition-colors"><Menu size={18} /></button>
             <button className="p-2 border border-casino-gold rounded-lg text-casino-gold hover:bg-casino-gold/10 transition-colors"><LogOut size={18} /></button>
+
+            {/* Theme Toast */}
+            {showThemeToast && (
+              <div className="absolute -bottom-9 left-1/2 -translate-x-1/2 bg-casino-gold text-on-accent text-[11px] font-bold px-3 py-1 rounded-lg shadow-lg whitespace-nowrap z-50 animate-pulse">
+                {toastLabel}
+              </div>
+            )}
           </div>
         </div>
 
@@ -57,8 +97,8 @@ const Header = () => {
                 className="appearance-none bg-casino-surfaceLight border border-casino-gold text-foreground text-sm font-medium rounded-xl px-3 py-2 pr-8 outline-none focus:ring-1 focus:ring-casino-gold cursor-pointer"
               >
                 <option value="default">Default Theme</option>
-                <option value="dark-blue">Dark Blue Theme</option>
-                <option value="sky-blue">Sky Blue Theme</option>
+                <option value="royal-white">Royal White Theme</option>
+                <option value="midnight-gold">Midnight Gold Theme</option>
               </select>
               <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-foreground">
                 <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">

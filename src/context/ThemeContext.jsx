@@ -9,13 +9,13 @@ export const ThemeProvider = ({ children }) => {
 
   useEffect(() => {
     // Remove all theme classes first
-    document.documentElement.classList.remove('theme-dark-blue', 'theme-sky-blue');
+    document.documentElement.classList.remove('theme-royal-white', 'theme-midnight-gold');
     
     // Add the new theme class if it's not the default
-    if (theme === 'dark-blue') {
-      document.documentElement.classList.add('theme-dark-blue');
-    } else if (theme === 'sky-blue') {
-      document.documentElement.classList.add('theme-sky-blue');
+    if (theme === 'royal-white') {
+      document.documentElement.classList.add('theme-royal-white');
+    } else if (theme === 'midnight-gold') {
+      document.documentElement.classList.add('theme-midnight-gold');
     }
   }, [theme]);
 

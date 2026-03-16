@@ -19,7 +19,7 @@ const Sidebar = () => {
             <button
               key={idx}
               className={`w-full flex items-center px-4 py-3.5 rounded-xl border transition-all duration-200 ${item.active
-                  ? theme === 'sky-blue'
+                  ? theme === 'midnight-gold'
                     ? 'bg-gradient-to-r from-casino-gold/30 to-background border-casino-gold text-foreground shadow-inner'
                     : 'bg-gradient-to-r from-casino-gold/20 to-transparent border-casino-gold text-foreground shadow-inner'
                   : 'bg-casino-surfaceLight border-transparent text-muted hover:bg-white/5 hover:text-foreground'

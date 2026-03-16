@@ -66,7 +66,7 @@ const GameCard = ({
         
         {/* Left Stats */}
         <div className="flex flex-col">
-          <span className="text-white font-bold text-sm lg:text-base truncate">{tableName}</span>
+          <span className="text-foreground font-bold text-sm lg:text-base truncate">{tableName}</span>
           <div className="flex items-center text-gray-400 text-xs mt-1 space-x-3">
             <div className="flex items-center">
               <UserCircle size={12} className="mr-1" />

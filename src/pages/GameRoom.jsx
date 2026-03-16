@@ -1,26 +1,59 @@
-import React from 'react';
-import { User, Wallet, Wifi, Menu, Home, Send, ChevronUp } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { User, Wallet, Wifi, Menu, Home, Send, ChevronUp, Palette } from 'lucide-react';
+import { useTheme } from '../context/ThemeContext';
+
+const themes = [
+  { value: 'default', label: 'Default' },
+  { value: 'royal-white', label: 'Royal White' },
+  { value: 'midnight-gold', label: 'Midnight Gold' },
+];
 
 const GameRoom = ({ tableName, onBack }) => {
+  const { theme, setTheme } = useTheme();
+  const [showThemeToast, setShowThemeToast] = useState(false);
+  const [toastLabel, setToastLabel] = useState('');
+
+  const cycleTheme = () => {
+    const currentIdx = themes.findIndex((t) => t.value === theme);
+    const nextIdx = (currentIdx + 1) % themes.length;
+    const next = themes[nextIdx];
+    setTheme(next.value);
+    setToastLabel(next.label);
+    setShowThemeToast(true);
+  };
+
+  useEffect(() => {
+    if (showThemeToast) {
+      const timer = setTimeout(() => setShowThemeToast(false), 1500);
+      return () => clearTimeout(timer);
+    }
+  }, [showThemeToast]);
+
   return (
-    <div className="h-full w-full bg-background text-gray-300 font-sans overflow-hidden flex flex-col select-none text-xs">
+    <div className="h-full w-full bg-background text-foreground font-sans overflow-hidden flex flex-col select-none text-xs">
       
       {/* ---------------- MOBILE HEADER ---------------- */}
       <div className="lg:hidden flex justify-between items-center px-3 py-1 bg-casino-surface border-b border-black">
         <div className="flex space-x-6">
           <div className="flex flex-col gap-0.5">
-            <span className="flex items-center text-white text-[11px]"><User className="w-3.5 h-3.5 mr-1.5 text-casino-gold"/> xtSNOPG</span>
-            <span className="flex items-center text-white text-[11px]"><Wallet className="w-3.5 h-3.5 mr-1.5 text-casino-gold"/> MYR: 34.00</span>
+            <span className="flex items-center text-foreground text-[11px]"><User className="w-3.5 h-3.5 mr-1.5 text-casino-gold"/> xtSNOPG</span>
+            <span className="flex items-center text-foreground text-[11px]"><Wallet className="w-3.5 h-3.5 mr-1.5 text-casino-gold"/> MYR: 34.00</span>
           </div>
           <div className="flex flex-col gap-0.5">
-            <span className="flex items-center text-white text-[11px]"><span className="w-3.5 h-3.5 flex items-center justify-center mr-1.5 text-casino-gold text-[13px]">&#9824;</span> {tableName}</span>
-            <span className="flex items-center text-white text-[11px]"><span className="w-3.5 h-3.5 flex items-center justify-center mr-1.5 text-casino-gold text-[12px]">&#9673;</span> MYR: 0.00</span>
+            <span className="flex items-center text-foreground text-[11px]"><span className="w-3.5 h-3.5 flex items-center justify-center mr-1.5 text-casino-gold text-[13px]">&#9824;</span> {tableName}</span>
+            <span className="flex items-center text-foreground text-[11px]"><span className="w-3.5 h-3.5 flex items-center justify-center mr-1.5 text-casino-gold text-[12px]">&#9673;</span> MYR: 0.00</span>
           </div>
         </div>
-        <div className="flex space-x-2">
+        <div className="flex space-x-2 relative">
           <button className="p-1 border border-casino-gold rounded-md text-casino-gold hover:bg-casino-gold/10 bg-black/30"><Wifi className="w-4 h-4" /></button>
+          <button onClick={cycleTheme} className="p-1 border border-casino-gold rounded-md text-casino-gold hover:bg-casino-gold/10 bg-black/30" title={`Theme: ${themes.find(t => t.value === theme)?.label}`}><Palette className="w-4 h-4" /></button>
           <button className="p-1 border border-casino-gold rounded-md text-casino-gold hover:bg-casino-gold/10 bg-black/30"><Menu className="w-4 h-4" /></button>
           <button className="p-1 border border-casino-gold rounded-md text-casino-gold hover:bg-casino-gold/10 bg-black/30" onClick={onBack}><Home className="w-4 h-4" /></button>
+          {showThemeToast && (
+            <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 bg-casino-gold text-on-accent text-[10px] font-bold px-2 py-0.5 rounded-lg shadow-lg whitespace-nowrap z-50 animate-pulse">
+              {toastLabel}
+            </div>
+          )}
         </div>
       </div>
 
@@ -31,13 +64,13 @@ const GameRoom = ({ tableName, onBack }) => {
         {/* Desktop Left Col: User + Tips */}
         <div className="hidden lg:flex flex-col w-[240px] gap-1 lg:h-[60%] shrink-0">
           <div className="bg-casino-surface border border-white/5 rounded-md p-3 space-y-2">
-             <div className="flex items-center space-x-2"><User className="w-3 h-3 text-casino-gold"/><span className="text-casino-gold">ID:</span><span className="text-white">xtSNOPG</span></div>
-             <div className="flex items-center space-x-2"><Wallet className="w-3 h-3 text-casino-gold"/><span className="text-casino-gold">Credit:</span><span className="text-white">MYR: 34.00</span></div>
-             <div className="flex items-center space-x-2"><span className="w-3 h-3 flex justify-center text-casino-gold">⚙</span><span className="text-casino-gold">Total Bet:</span><span className="text-white">0.00</span></div>
-             <div className="flex items-center space-x-2"><span className="w-3 h-3 flex justify-center text-casino-gold">☆</span><span className="text-casino-gold">Win:</span><span className="text-white">0.00</span></div>
+             <div className="flex items-center space-x-2"><User className="w-3 h-3 text-casino-gold"/><span className="text-casino-gold">ID:</span><span className="text-foreground">xtSNOPG</span></div>
+             <div className="flex items-center space-x-2"><Wallet className="w-3 h-3 text-casino-gold"/><span className="text-casino-gold">Credit:</span><span className="text-foreground">MYR: 34.00</span></div>
+             <div className="flex items-center space-x-2"><span className="w-3 h-3 flex justify-center text-casino-gold">⚙</span><span className="text-casino-gold">Total Bet:</span><span className="text-foreground">0.00</span></div>
+             <div className="flex items-center space-x-2"><span className="w-3 h-3 flex justify-center text-casino-gold">☆</span><span className="text-casino-gold">Win:</span><span className="text-foreground">0.00</span></div>
           </div>
           <div className="bg-casino-surface border border-white/5 rounded-md p-3 flex-1 flex flex-col relative overflow-hidden">
-             <div className="text-white font-semibold mb-2">TIPS</div>
+             <div className="text-foreground font-semibold mb-2">TIPS</div>
              <div className="h-px bg-white/20 w-full mb-2"></div>
              {/* Yellow decoration stripe */}
              <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-12 bg-casino-gold rounded-r-sm"></div>
@@ -108,10 +141,16 @@ const GameRoom = ({ tableName, onBack }) => {
 
               {/* Desktop Right Col: Header buttons & Chat box */}
               <div className="hidden lg:flex flex-col w-[250px] gap-2 shrink-0">
-                <div className="flex justify-end space-x-2">
+                <div className="flex justify-end space-x-2 relative">
                   <button className="p-2 border border-casino-gold/50 rounded text-casino-gold hover:bg-casino-gold/10 bg-casino-surface"><Wifi className="w-4 h-4" /></button>
+                  <button onClick={cycleTheme} className="p-2 border border-casino-gold/50 rounded text-casino-gold hover:bg-casino-gold/10 bg-casino-surface" title={`Theme: ${themes.find(t => t.value === theme)?.label}`}><Palette className="w-4 h-4" /></button>
                   <button className="p-2 border border-casino-gold/50 rounded text-casino-gold hover:bg-casino-gold/10 bg-casino-surface"><Menu className="w-4 h-4" /></button>
                   <button className="p-2 border border-casino-gold/50 rounded text-casino-gold hover:bg-casino-gold/10 bg-casino-surface" onClick={onBack}><Home className="w-4 h-4" /></button>
+                  {showThemeToast && (
+                    <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 bg-casino-gold text-on-accent text-[10px] font-bold px-2 py-0.5 rounded-lg shadow-lg whitespace-nowrap z-50 animate-pulse">
+                      {toastLabel}
+                    </div>
+                  )}
                 </div>
                 <div className="bg-casino-surface border border-white/10 rounded-md flex-1 p-2 flex flex-col justify-end relative">
                    <div className="absolute top-2 left-2 text-[10px] text-gray-400 space-y-1">
@@ -119,8 +158,8 @@ const GameRoom = ({ tableName, onBack }) => {
                       <div className="text-gray-400">bù <span className="text-transparent">3tr</span> luon</div>
                    </div>
                    <div className="bg-background border border-white/20 rounded flex items-center px-2 py-1.5 mt-2 transition-colors focus-within:border-gray-400">
-                      <input type="text" placeholder="Click to chat" className="bg-transparent outline-none text-white text-[11px] flex-1 placeholder-gray-500" />
-                      <Send className="w-3 h-3 text-white cursor-pointer" />
+                      <input type="text" placeholder="Click to chat" className="bg-transparent outline-none text-foreground text-[11px] flex-1 placeholder-gray-500" />
+                      <Send className="w-3 h-3 text-foreground cursor-pointer" />
                    </div>
                 </div>
               </div>
@@ -142,53 +181,53 @@ const GameRoom = ({ tableName, onBack }) => {
                  {/* Stats Block */}
                  <div className="bg-casino-surfaceLight flex justify-between p-1 rounded border border-white/10 items-center">
                     <div className="flex flex-col items-center flex-1 border-r border-white/10"><div className="w-3 h-3 rounded-full bg-background border border-white text-[8px] flex justify-center items-center">0</div><span className="text-gray-400">1</span></div>
-                    <div className="flex flex-col items-center flex-1 border-r border-white/10"><div className="w-3 h-3 rounded-full bg-blue-500 border border-white text-[8px] flex justify-center items-center">1</div><span className="text-white">24</span></div>
-                    <div className="flex flex-col items-center flex-1 border-r border-white/10"><div className="w-3 h-3 rounded-full bg-green-500 border border-white text-[8px] flex justify-center items-center">2</div><span className="text-white">37</span></div>
-                    <div className="flex flex-col items-center flex-1 border-r border-white/10"><div className="w-3 h-3 rounded-full bg-yellow-400 border border-white text-[8px] flex justify-center items-center text-black">3</div><span className="text-white">28</span></div>
-                    <div className="flex flex-col items-center flex-1 border-r border-white/10"><div className="w-3 h-3 rounded-full bg-red-500 border border-white text-[8px] flex justify-center items-center">4</div><span className="text-white">6</span></div>
-                    <div className="flex flex-col items-center flex-1"><span className="text-[10px] text-gray-400">Total</span><span className="text-white">96</span></div>
+                    <div className="flex flex-col items-center flex-1 border-r border-white/10"><div className="w-3 h-3 rounded-full bg-blue-500 border border-white text-[8px] flex justify-center items-center">1</div><span className="text-foreground">24</span></div>
+                    <div className="flex flex-col items-center flex-1 border-r border-white/10"><div className="w-3 h-3 rounded-full bg-green-500 border border-white text-[8px] flex justify-center items-center">2</div><span className="text-foreground">37</span></div>
+                    <div className="flex flex-col items-center flex-1 border-r border-white/10"><div className="w-3 h-3 rounded-full bg-yellow-400 border border-white text-[8px] flex justify-center items-center text-black">3</div><span className="text-foreground">28</span></div>
+                    <div className="flex flex-col items-center flex-1 border-r border-white/10"><div className="w-3 h-3 rounded-full bg-red-500 border border-white text-[8px] flex justify-center items-center">4</div><span className="text-foreground">6</span></div>
+                    <div className="flex flex-col items-center flex-1"><span className="text-[10px] text-gray-400">Total</span><span className="text-foreground">96</span></div>
                  </div>
               </div>
 
               {/* BETTING OPTIONS CENTER */}
-              <div className="flex-1 grid grid-cols-4 grid-rows-6 gap-0.5 min-w-0 bg-[#0a0a0a] p-0.5 rounded border border-[#2a2a2a]">
+              <div className="flex-1 grid grid-cols-4 grid-rows-6 gap-0.5 min-w-0 bg-casino-surface p-0.5 rounded border border-casino-gold/20">
                  
                  {/* 0 */}
-                 <div className="bg-casino-surfaceLight border-[1.5px] border-[#333] rounded-md flex flex-col justify-center items-center relative hover:bg-[#333] cursor-pointer col-start-1 row-start-1 row-span-2 group">
+                 <div className="bg-casino-surfaceLight border-[1.5px] border-casino-gold/20 rounded-md flex flex-col justify-center items-center relative hover:bg-casino-gold/10 cursor-pointer col-start-1 row-start-1 row-span-2 group">
                     <div className="flex items-center gap-0.5 mb-1 bg-black/40 px-1 py-[2px] rounded-full">
                        <div className="w-[8px] h-[8px] rounded-full bg-white shadow-sm"></div>
                        <div className="w-[8px] h-[8px] rounded-full bg-white shadow-sm"></div>
                        <div className="w-[8px] h-[8px] rounded-full bg-white shadow-sm"></div>
-                       <div className="w-3.5 h-3.5 rounded-full border border-gray-400 text-[8px] flex items-center justify-center font-bold text-white ml-0.5 font-sans">0</div>
+                       <div className="w-3.5 h-3.5 rounded-full border border-gray-400 text-[8px] flex items-center justify-center font-bold text-foreground ml-0.5 font-sans">0</div>
                     </div>
-                    <span className="text-white font-bold text-[10px] lg:text-sm">1:13</span>
+                    <span className="text-foreground font-bold text-[10px] lg:text-sm">1:13</span>
                  </div>
                  {/* 1 */}
-                 <div className="bg-casino-surfaceLight border-[1.5px] border-[#333] rounded-md flex flex-col justify-center items-center relative hover:bg-[#333] cursor-pointer col-start-1 row-start-3 row-span-2 group">
+                 <div className="bg-casino-surfaceLight border-[1.5px] border-casino-gold/20 rounded-md flex flex-col justify-center items-center relative hover:bg-casino-gold/10 cursor-pointer col-start-1 row-start-3 row-span-2 group">
                     <div className="flex items-center gap-0.5 mb-1 bg-black/40 px-1 py-[2px] rounded-full">
                        <div className="w-[8px] h-[8px] rounded-full bg-white shadow-sm"></div>
                        <div className="w-[8px] h-[8px] rounded-full bg-white shadow-sm"></div>
                        <div className="w-[8px] h-[8px] rounded-full bg-[#ff2a2a] shadow-sm"></div>
                        <div className="w-3.5 h-3.5 rounded-full bg-[#ff2a2a] text-[8px] flex items-center justify-center font-bold text-white ml-0.5 shadow-sm font-sans">1</div>
                     </div>
-                    <span className="text-white font-bold text-[10px] lg:text-sm">1:2.60</span>
+                    <span className="text-foreground font-bold text-[10px] lg:text-sm">1:2.60</span>
                  </div>
                  {/* 2 */}
-                 <div className="bg-casino-surfaceLight border-[1.5px] border-[#333] rounded-md flex flex-col justify-center items-center relative hover:bg-[#333] cursor-pointer col-start-1 row-start-5 row-span-2 group">
+                 <div className="bg-casino-surfaceLight border-[1.5px] border-casino-gold/20 rounded-md flex flex-col justify-center items-center relative hover:bg-casino-gold/10 cursor-pointer col-start-1 row-start-5 row-span-2 group">
                     <div className="flex items-center gap-0.5 mb-1 bg-black/40 px-1 py-[2px] rounded-full">
                        <div className="w-[8px] h-[8px] rounded-full bg-white shadow-sm"></div>
                        <div className="w-[8px] h-[8px] rounded-full bg-[#ff2a2a] shadow-sm"></div>
                        <div className="w-[8px] h-[8px] rounded-full bg-[#ff2a2a] shadow-sm"></div>
                        <div className="w-3.5 h-3.5 rounded-full bg-[#ff2a2a] text-[8px] flex items-center justify-center font-bold text-white ml-0.5 shadow-sm font-sans">2</div>
                     </div>
-                    <span className="text-white font-bold text-[10px] lg:text-sm">1:1.60</span>
+                    <span className="text-foreground font-bold text-[10px] lg:text-sm">1:1.60</span>
                  </div>
 
                  {/* EVEN */}
-                 <div className="bg-casino-surfaceLight border-[1.5px] border-[#555] hover:border-[#00e5ff] rounded-md flex flex-col justify-center items-center relative cursor-pointer col-start-2 row-start-1 row-span-3 group transition-colors">
+                 <div className="bg-casino-surfaceLight border-[1.5px] border-casino-gold/30 hover:border-[#00e5ff] rounded-md flex flex-col justify-center items-center relative cursor-pointer col-start-2 row-start-1 row-span-3 group transition-colors">
                     <div className="absolute top-1 left-1.5 w-[22px] h-[22px] lg:w-8 lg:h-8 rounded-full border border-gray-400 flex items-center justify-center text-[7px] lg:text-[10px] bg-[#111] text-white font-bold shadow-inner">65%</div>
                     <span className="text-[#00e5ff] font-sans font-medium text-[15px] lg:text-2xl tracking-wide mb-0.5">EVEN</span>
-                    <span className="text-white font-bold text-[10px] lg:text-sm">1:0.96</span>
+                    <span className="text-foreground font-bold text-[10px] lg:text-sm">1:0.96</span>
                     <div className="absolute bottom-1 w-full flex justify-center gap-2 text-[9px] lg:text-[10px] text-casino-gold font-bold">
                        <span className="flex items-center gap-0.5"><span className="w-3 h-3 rounded-full border border-casino-gold flex items-center justify-center text-[7px] bg-casino-gold/10 leading-none">⚙</span>1.0K</span>
                        <span className="flex items-center text-[#4ade80] gap-0.5"><User className="w-3 h-3"/>20</span>
@@ -196,10 +235,10 @@ const GameRoom = ({ tableName, onBack }) => {
                  </div>
 
                  {/* ODD */}
-                 <div className="bg-casino-surfaceLight border-[1.5px] border-[#555] hover:border-[#ff2a2a] rounded-md flex flex-col justify-center items-center relative cursor-pointer col-start-3 row-start-1 row-span-3 group transition-colors">
+                 <div className="bg-casino-surfaceLight border-[1.5px] border-casino-gold/30 hover:border-[#ff2a2a] rounded-md flex flex-col justify-center items-center relative cursor-pointer col-start-3 row-start-1 row-span-3 group transition-colors">
                     <div className="absolute top-1 right-1.5 w-[22px] h-[22px] lg:w-8 lg:h-8 rounded-full border border-gray-400 flex items-center justify-center text-[7px] lg:text-[10px] bg-[#111] text-white font-bold shadow-inner">35%</div>
                     <span className="text-[#ff3333] font-sans font-medium text-[15px] lg:text-2xl tracking-wide mb-0.5">ODD</span>
-                    <span className="text-white font-bold text-[10px] lg:text-sm">1:0.96</span>
+                    <span className="text-foreground font-bold text-[10px] lg:text-sm">1:0.96</span>
                     <div className="absolute bottom-1 w-full flex justify-center gap-2 text-[9px] lg:text-[10px] text-casino-gold font-bold">
                        <span className="flex items-center text-[#4ade80] gap-0.5"><User className="w-3 h-3"/>17</span>
                        <span className="flex items-center gap-0.5"><span className="w-3 h-3 rounded-full border border-casino-gold flex items-center justify-center text-[7px] bg-casino-gold/10 leading-none">⚙</span>561</span>
@@ -207,10 +246,10 @@ const GameRoom = ({ tableName, onBack }) => {
                  </div>
 
                  {/* SMALL */}
-                 <div className="bg-casino-surfaceLight border-[1.5px] border-[#555] hover:border-[#00e5ff] rounded-md flex flex-col justify-center items-center relative cursor-pointer col-start-2 row-start-4 row-span-3 transition-colors">
+                 <div className="bg-casino-surfaceLight border-[1.5px] border-casino-gold/30 hover:border-[#00e5ff] rounded-md flex flex-col justify-center items-center relative cursor-pointer col-start-2 row-start-4 row-span-3 transition-colors">
                     <div className="absolute top-1 left-1.5 w-[22px] h-[22px] lg:w-8 lg:h-8 rounded-full border border-gray-400 flex items-center justify-center text-[7px] lg:text-[10px] bg-[#111] text-white font-bold shadow-inner">65%</div>
                     <span className="text-[#00e5ff] font-sans font-medium text-[15px] lg:text-2xl tracking-wide mb-0.5">SMALL</span>
-                    <span className="text-white font-bold text-[10px] lg:text-sm">1:1.95</span>
+                    <span className="text-foreground font-bold text-[10px] lg:text-sm">1:1.95</span>
                     <div className="absolute bottom-1 w-full flex justify-center gap-2 text-[9px] lg:text-[10px] text-casino-gold font-bold">
                        <span className="flex items-center gap-0.5"><span className="w-3 h-3 rounded-full border border-casino-gold flex items-center justify-center text-[7px] bg-casino-gold/10 leading-none">⚙</span>1.7K</span>
                        <span className="flex items-center text-[#4ade80] gap-0.5"><User className="w-3 h-3"/>22</span>
@@ -218,10 +257,10 @@ const GameRoom = ({ tableName, onBack }) => {
                  </div>
 
                  {/* BIG */}
-                 <div className="bg-casino-surfaceLight border-[1.5px] border-[#555] hover:border-[#ff2a2a] rounded-md flex flex-col justify-center items-center relative cursor-pointer col-start-3 row-start-4 row-span-3 transition-colors">
+                 <div className="bg-casino-surfaceLight border-[1.5px] border-casino-gold/30 hover:border-[#ff2a2a] rounded-md flex flex-col justify-center items-center relative cursor-pointer col-start-3 row-start-4 row-span-3 transition-colors">
                     <div className="absolute top-1 right-1.5 w-[22px] h-[22px] lg:w-8 lg:h-8 rounded-full border border-gray-400 flex items-center justify-center text-[7px] lg:text-[10px] bg-[#111] text-white font-bold shadow-inner">35%</div>
                     <span className="text-[#ff3333] font-sans font-medium text-[15px] lg:text-2xl tracking-wide mb-0.5">BIG</span>
-                    <span className="text-white font-bold text-[10px] lg:text-sm">1:1.95</span>
+                    <span className="text-foreground font-bold text-[10px] lg:text-sm">1:1.95</span>
                     <div className="absolute bottom-1 w-full flex justify-center gap-2 text-[9px] lg:text-[10px] text-casino-gold font-bold">
                        <span className="flex items-center text-[#4ade80] gap-0.5"><User className="w-3 h-3"/>19</span>
                        <span className="flex items-center gap-0.5"><span className="w-3 h-3 rounded-full border border-casino-gold flex items-center justify-center text-[7px] bg-casino-gold/10 leading-none">⚙</span>921</span>
@@ -229,27 +268,27 @@ const GameRoom = ({ tableName, onBack }) => {
                  </div>
 
                  {/* 4 */}
-                 <div className="bg-casino-surfaceLight border-[1.5px] border-[#333] rounded-md flex flex-col justify-center items-center relative hover:bg-[#333] cursor-pointer col-start-4 row-start-1 row-span-2 group">
+                 <div className="bg-casino-surfaceLight border-[1.5px] border-casino-gold/20 rounded-md flex flex-col justify-center items-center relative hover:bg-casino-gold/10 cursor-pointer col-start-4 row-start-1 row-span-2 group">
                     <div className="flex items-center gap-0.5 mb-1 bg-black/40 px-1 py-[2px] rounded-full">
                        <div className="w-[8px] h-[8px] rounded-full bg-[#ff2a2a] shadow-sm"></div>
                        <div className="w-[8px] h-[8px] rounded-full bg-[#ff2a2a] shadow-sm"></div>
                        <div className="w-[8px] h-[8px] rounded-full bg-[#ff2a2a] shadow-sm"></div>
                        <div className="w-3.5 h-3.5 rounded-full bg-[#ff2a2a] text-[8px] flex items-center justify-center font-bold text-white ml-0.5 shadow-sm font-sans">4</div>
                     </div>
-                    <span className="text-white font-bold text-[10px] lg:text-sm">1:13</span>
+                    <span className="text-foreground font-bold text-[10px] lg:text-sm">1:13</span>
                  </div>
                  {/* 3 */}
-                 <div className="bg-casino-surfaceLight border-[1.5px] border-[#333] rounded-md flex flex-col justify-center items-center relative hover:bg-[#333] cursor-pointer col-start-4 row-start-3 row-span-2 group">
+                 <div className="bg-casino-surfaceLight border-[1.5px] border-casino-gold/20 rounded-md flex flex-col justify-center items-center relative hover:bg-casino-gold/10 cursor-pointer col-start-4 row-start-3 row-span-2 group">
                     <div className="flex items-center gap-0.5 mb-1 bg-black/40 px-1 py-[2px] rounded-full">
                        <div className="w-[8px] h-[8px] rounded-full bg-[#ff2a2a] shadow-sm"></div>
                        <div className="w-[8px] h-[8px] rounded-full bg-[#ff2a2a] shadow-sm"></div>
                        <div className="w-[8px] h-[8px] rounded-full bg-white shadow-sm"></div>
-                       <div className="w-3.5 h-3.5 rounded-full border border-gray-400 text-[8px] flex items-center justify-center font-bold text-white ml-0.5 font-sans">3</div>
+                       <div className="w-3.5 h-3.5 rounded-full border border-gray-400 text-[8px] flex items-center justify-center font-bold text-foreground ml-0.5 font-sans">3</div>
                     </div>
-                    <span className="text-white font-bold text-[10px] lg:text-sm">1:2.60</span>
+                    <span className="text-foreground font-bold text-[10px] lg:text-sm">1:2.60</span>
                  </div>
                  {/* 7 dots */}
-                 <div className="bg-casino-surfaceLight border-[1.5px] border-[#333] rounded-md flex flex-col justify-center items-center relative hover:bg-[#333] cursor-pointer col-start-4 row-start-5 row-span-2 group">
+                 <div className="bg-casino-surfaceLight border-[1.5px] border-casino-gold/20 rounded-md flex flex-col justify-center items-center relative hover:bg-casino-gold/10 cursor-pointer col-start-4 row-start-5 row-span-2 group">
                     <div className="flex gap-0.5 mb-1 px-1 flex-wrap justify-center w-[95%] bg-black/40 py-[2px] rounded-full">
                        <div className="w-[6px] h-[6px] rounded-full bg-white shadow-sm"></div>
                        <div className="w-[6px] h-[6px] rounded-full bg-white shadow-sm"></div>
@@ -259,7 +298,7 @@ const GameRoom = ({ tableName, onBack }) => {
                        <div className="w-[6px] h-[6px] rounded-full bg-[#ff2a2a] shadow-sm"></div>
                        <div className="w-[6px] h-[6px] rounded-full bg-[#ff2a2a] shadow-sm"></div>
                     </div>
-                    <span className="text-white font-bold text-[10px] lg:text-sm">1:6.50</span>
+                    <span className="text-foreground font-bold text-[10px] lg:text-sm">1:6.50</span>
                  </div>
                </div>
                
@@ -277,11 +316,11 @@ const GameRoom = ({ tableName, onBack }) => {
                  </div>
                  {/* Stats Block */}
                  <div className="bg-casino-surfaceLight flex justify-between p-1 rounded border border-white/10 items-center">
-                    <div className="flex flex-col items-center flex-1 border-r border-white/10"><span className="text-red-500 font-bold text-[10px]">BIG</span><span className="text-white">34</span></div>
-                    <div className="flex flex-col items-center flex-1 border-r border-white/10"><span className="text-cyan-400 font-bold text-[10px]">SMALL</span><span className="text-white">25</span></div>
-                    <div className="flex flex-col items-center flex-1 border-r border-white/10"><span className="text-red-500 font-bold text-[10px]">ODD</span><span className="text-white">52</span></div>
-                    <div className="flex flex-col items-center flex-1 border-r border-white/10"><span className="text-cyan-400 font-bold text-[10px]">EVEN</span><span className="text-white">44</span></div>
-                    <div className="flex flex-col items-center flex-1"><span className="text-[10px] text-gray-400">Total</span><span className="text-white">96</span></div>
+                    <div className="flex flex-col items-center flex-1 border-r border-white/10"><span className="text-red-500 font-bold text-[10px]">BIG</span><span className="text-foreground">34</span></div>
+                    <div className="flex flex-col items-center flex-1 border-r border-white/10"><span className="text-cyan-400 font-bold text-[10px]">SMALL</span><span className="text-foreground">25</span></div>
+                    <div className="flex flex-col items-center flex-1 border-r border-white/10"><span className="text-red-500 font-bold text-[10px]">ODD</span><span className="text-foreground">52</span></div>
+                    <div className="flex flex-col items-center flex-1 border-r border-white/10"><span className="text-cyan-400 font-bold text-[10px]">EVEN</span><span className="text-foreground">44</span></div>
+                    <div className="flex flex-col items-center flex-1"><span className="text-[10px] text-gray-400">Total</span><span className="text-foreground">96</span></div>
                  </div>
               </div>
 
@@ -292,52 +331,52 @@ const GameRoom = ({ tableName, onBack }) => {
         {/* Mobile ONLY: Stats & Roadmaps (Replaces Desktop Sidebars) */}
         <div className="lg:hidden flex flex-col gap-0.5 pb-0.5">
            {/* Mobile Stats Row Combined */}
-           <div className="bg-casino-surfaceLight flex rounded border border-[#2a2a2a] items-center overflow-x-auto whitespace-nowrap h-[32px] px-1 gap-2">
+           <div className="bg-casino-surfaceLight flex rounded border border-casino-gold/20 items-center overflow-x-auto whitespace-nowrap h-[32px] px-1 gap-2">
               <div className="flex space-x-1 shrink-0">
                  <div className="flex flex-col items-center justify-center border border-gray-600/50 rounded px-1.5 min-w-[32px] h-[24px]">
                     <span className="text-[#ff3333] text-[7px] font-bold leading-none">BIG</span>
-                    <span className="text-white text-[10px] font-bold leading-none mt-0.5">34</span>
+                    <span className="text-foreground text-[10px] font-bold leading-none mt-0.5">34</span>
                  </div>
                  <div className="flex flex-col items-center justify-center border border-gray-600/50 rounded px-1.5 min-w-[32px] h-[24px]">
                     <span className="text-[#00e5ff] text-[7px] font-bold leading-none">SMALL</span>
-                    <span className="text-white text-[10px] font-bold leading-none mt-0.5">43</span>
+                    <span className="text-foreground text-[10px] font-bold leading-none mt-0.5">43</span>
                  </div>
                  <div className="flex flex-col items-center justify-center border border-gray-600/50 rounded px-1.5 min-w-[32px] h-[24px]">
                     <span className="text-[#ff3333] text-[7px] font-bold leading-none">ODD</span>
-                    <span className="text-white text-[10px] font-bold leading-none mt-0.5">67</span>
+                    <span className="text-foreground text-[10px] font-bold leading-none mt-0.5">67</span>
                  </div>
                  <div className="flex flex-col items-center justify-center border border-gray-600/50 rounded px-1.5 min-w-[32px] h-[24px]">
                     <span className="text-[#00e5ff] text-[7px] font-bold leading-none">EVEN</span>
-                    <span className="text-white text-[10px] font-bold leading-none mt-0.5">44</span>
+                    <span className="text-foreground text-[10px] font-bold leading-none mt-0.5">44</span>
                  </div>
               </div>
 
               <div className="flex space-x-2 shrink-0 border-l border-gray-700 pl-2">
                  <div className="flex flex-col items-center justify-center">
                      <div className="w-[11px] h-[11px] rounded-full bg-black border border-white text-[7px] flex justify-center items-center text-white pb-[1px] font-bold">0</div>
-                    <span className="text-white text-[9px]">7</span>
+                    <span className="text-foreground text-[9px]">7</span>
                  </div>
                  <div className="flex flex-col items-center justify-center">
                     <div className="w-[11px] h-[11px] rounded-full bg-[#3b82f6] border border-white text-[7px] flex justify-center items-center text-white pb-[1px] font-bold">1</div>
-                    <span className="text-white text-[9px]">36</span>
+                    <span className="text-foreground text-[9px]">36</span>
                  </div>
                  <div className="flex flex-col items-center justify-center">
                     <div className="w-[11px] h-[11px] rounded-full bg-[#22c55e] border border-white text-[7px] flex justify-center items-center text-white pb-[1px] font-bold">2</div>
-                    <span className="text-white text-[9px]">34</span>
+                    <span className="text-foreground text-[9px]">34</span>
                  </div>
                  <div className="flex flex-col items-center justify-center">
                     <div className="w-[11px] h-[11px] rounded-full bg-[#eab308] border border-white text-[7px] flex justify-center items-center text-black pb-[1px] font-bold">3</div>
-                    <span className="text-white text-[9px]">31</span>
+                    <span className="text-foreground text-[9px]">31</span>
                  </div>
                  <div className="flex flex-col items-center justify-center">
                     <div className="w-[11px] h-[11px] rounded-full bg-[#ef4444] border border-white text-[7px] flex justify-center items-center text-white pb-[1px] font-bold">4</div>
-                    <span className="text-white text-[9px]">3</span>
+                    <span className="text-foreground text-[9px]">3</span>
                  </div>
               </div>
 
               <div className="flex flex-col items-center justify-center border-l border-gray-700 pl-2 pr-1 shrink-0">
                  <span className="text-gray-400 text-[8px]">Total</span>
-                 <span className="text-white text-[9px]">111</span>
+                 <span className="text-foreground text-[9px]">111</span>
               </div>
            </div>
 
@@ -372,9 +411,9 @@ const GameRoom = ({ tableName, onBack }) => {
             <div><span className="mr-2">⌚</span>2026-03-12 14:03:23</div>
             <div className="flex gap-2 mt-1">
                <span className="bg-[#d4af37] text-black px-1 rounded flex items-center"><User className="w-2 h-2 mr-1" />KAKA</span>
-               <span className="text-white">{tableName}</span>
+               <span className="text-foreground">{tableName}</span>
                <span className="px-1 border border-white/20 rounded">1.1K</span>
-               <span className="text-white">40301097</span>
+               <span className="text-foreground">40301097</span>
             </div>
          </div>
 
