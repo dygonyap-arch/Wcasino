@@ -1,16 +1,24 @@
 import React, { useState } from 'react';
-import { Gamepad2, Coins, Disc, LayoutGrid, Flame, Grip } from 'lucide-react';
+import { useTheme } from '../context/ThemeContext';
+
+import baccaratIcon from '../assets/baccarat.png';
+import dragontigerIcon from '../assets/dragontiger.png';
+import multitableIcon from '../assets/multitable.png';
+import rouletteIcon from '../assets/roulette.png';
+import sicboIcon from '../assets/sicbo.png';
+import sedieIcon from '../assets/sedie.png';
 
 const categories = [
-  { name: 'BACCARAT', icon: Gamepad2, active: true },
-  { name: 'SEDIE', icon: Grip, active: false },
-  { name: 'SICBO', icon: Coins, active: false },
-  { name: 'ROULETTE', icon: Disc, active: false },
-  { name: 'DRAGON TIGER', icon: Flame, active: false },
-  { name: 'MULTI TABLE', icon: LayoutGrid, active: false }
+  { name: 'BACCARAT', img: baccaratIcon, active: true },
+  { name: 'SEDIE', img: sedieIcon, active: false },
+  { name: 'SICBO', img: sicboIcon, active: false },
+  { name: 'ROULETTE', img: rouletteIcon, active: false },
+  { name: 'DRAGON TIGER', img: dragontigerIcon, active: false },
+  { name: 'MULTI TABLE', img: multitableIcon, active: false }
 ];
 
 const CategoryNav = () => {
+  const { theme } = useTheme();
   const [activeTab, setActiveTab] = useState('BACCARAT');
 
   return (
@@ -25,20 +33,21 @@ const CategoryNav = () => {
               <button
                 key={idx}
                 onClick={() => setActiveTab(cat.name)}
-                className={`flex flex-col items-center justify-center py-2 px-1 rounded-xl transition-all duration-200 border-b-[3px] border ${
-                  isActive
-                    ? 'bg-gradient-to-b from-casino-gold/30 to-background border-casino-gold border-t-transparent border-l-transparent border-r-transparent text-foreground'
-                    : 'bg-casino-surfaceLight border-white/5 border-b-white/5 text-foreground hover:bg-white/5 hover:border-white/10'
-                }`}
-              >
-                <Icon
-                  size={20}
-                  className={`mb-1 ${isActive ? 'text-casino-gold' : 'text-muted'}`}
-                />
-                <span
-                  className={`text-[9px] leading-tight text-center ${
-                    isActive ? 'font-bold' : 'font-medium'
+                className={`flex flex-col items-center justify-center py-2 px-1 rounded-xl transition-all duration-200 border ${isActive
+                    ? 'active-category-frame text-white'
+                    : 'category-frame text-white/70 hover:text-white'
                   }`}
+              >
+                <div className={`mb-1 w-6 h-6 flex items-center justify-center transition-all ${isActive ? 'scale-110' : 'brightness-75 opacity-70'}`}>
+                  {cat.img ? (
+                    <img src={cat.img} alt={cat.name} className="w-full h-full object-contain" />
+                  ) : (
+                    <cat.icon size={18} className={isActive ? 'text-white' : 'text-blue-400'} />
+                  )}
+                </div>
+                <span
+                  className={`text-[9px] leading-tight text-center ${isActive ? 'font-bold' : 'font-medium'
+                    }`}
                 >
                   {cat.name}
                 </span>
@@ -58,14 +67,17 @@ const CategoryNav = () => {
               <button
                 key={idx}
                 onClick={() => setActiveTab(cat.name)}
-                className={`flex items-center px-4 py-3 min-w-[120px] rounded-xl transition-all duration-200 border-b-[4px] border ${
-                  isActive
-                    ? 'bg-gradient-to-r from-casino-gold/30 to-background border-casino-gold border-t-transparent border-l-transparent border-r-transparent text-foreground'
-                    : 'bg-casino-surfaceLight border-white/5 border-b-white/5 text-foreground hover:bg-white/5 hover:border-white/10'
-                }`}
+                className={`flex items-center px-4 py-3 min-w-[120px] rounded-xl transition-all duration-200 border ${isActive
+                    ? 'active-category-frame text-white'
+                    : 'category-frame text-white/70 hover:text-white'
+                  }`}
               >
-                <div className={`mr-3 ${isActive ? 'text-casino-gold' : 'text-muted'}`}>
-                  <Icon size={24} />
+                <div className={`mr-3 w-8 h-8 flex items-center justify-center transition-all ${isActive ? 'scale-110 drop-shadow-[0_0_8px_rgba(255,255,255,0.4)]' : 'brightness-75 opacity-70'}`}>
+                   {cat.img ? (
+                    <img src={cat.img} alt={cat.name} className="w-full h-full object-contain" />
+                  ) : (
+                    <cat.icon size={22} className={isActive ? 'text-white' : 'text-blue-400'} />
+                  )}
                 </div>
                 <span className={`text-[14px] ${isActive ? 'font-bold' : 'font-medium'}`}>
                   {cat.name}

@@ -5,50 +5,20 @@
 @layer base {
   :root {
     --color-bg-base: 0 0 0;
-    --color-bg-main: 15 15 15;
-    --color-bg-surface: 20 20 20;
-    --color-bg-surface-light: 28 28 28;
-    --color-accent-primary: 197 163 101;
-    --color-accent-hover: 212 182 126;
+    --color-bg-main: 0 4 15;
+    --color-bg-surface: 5 10 35;
+    --color-bg-surface-light: 10 20 60;
+    --color-accent-primary: 255 215 0;
+    --color-accent-hover: 255 240 0;
     --color-text-main: 255 255 255;
-    --color-text-muted: 163 163 163;
-    --color-border-main: 197 163 101;
-    --color-text-on-accent: 0 0 0;
-    --color-scrollbar-track: 15 15 15;
-    --color-scrollbar-thumb: 51 51 51;
-    --color-scrollbar-hover: 85 85 85;
-  }
-
-  .theme-royal-white {
-    --color-bg-base: 225 218 203;
-    --color-bg-main: 235 229 216;
-    --color-bg-surface: 243 238 227;
-    --color-bg-surface-light: 232 225 210;
-    --color-accent-primary: 35 72 155;
-    --color-accent-hover: 50 90 180;
-    --color-text-main: 26 35 65;
-    --color-text-muted: 85 80 70;
-    --color-border-main: 35 72 155;
-    --color-text-on-accent: 245 240 228;
-    --color-scrollbar-track: 225 218 203;
-    --color-scrollbar-thumb: 195 185 165;
-    --color-scrollbar-hover: 170 160 140;
-  }
-
-  .theme-midnight-gold {
-    --color-bg-base: 8 12 30;
-    --color-bg-main: 13 18 42;
-    --color-bg-surface: 20 28 58;
-    --color-bg-surface-light: 30 40 72;
-    --color-accent-primary: 212 175 55;
-    --color-accent-hover: 232 200 90;
-    --color-text-main: 240 235 220;
-    --color-text-muted: 145 140 125;
-    --color-border-main: 212 175 55;
-    --color-text-on-accent: 8 12 30;
-    --color-scrollbar-track: 13 18 42;
-    --color-scrollbar-thumb: 30 40 72;
-    --color-scrollbar-hover: 45 55 90;
+    --color-text-muted: 150 160 190;
+    --color-border-main: 255 215 0;
+    --color-text-on-accent: 2 6 23;
+    --color-accent-secondary: 37 99 235;
+    --color-glow: 30 144 255;
+    --color-scrollbar-track: 0 0 0;
+    --color-scrollbar-thumb: 15 25 65;
+    --color-scrollbar-hover: 20 35 90;
   }
 }
 
@@ -60,13 +30,35 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+  .bg-luxury-gradient {
+    background: radial-gradient(circle at 50% 50%, #0c1a4b 0%, #000000 100%);
+  }
+  .blue-glow {
+    box-shadow: 0 0 15px rgba(37, 99, 235, 0.6), inset 0 0 8px rgba(37, 99, 235, 0.3);
+  }
+  .gold-glow {
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.5), inset 0 0 8px rgba(255, 215, 0, 0.2);
+  }
+  .category-frame {
+    background: #050a1e;
+    border: 1.5px solid rgba(37, 99, 235, 0.5);
+    box-shadow: 0 0 15px rgba(10, 20, 60, 0.8), inset 0 0 12px rgba(37, 99, 235, 0.2);
+  }
+  .active-category-frame {
+    background: linear-gradient(180deg, #08122a 0%, #030816 100%);
+    border: 1.5px solid #3c82f6 !important;
+    box-shadow: 0 0 25px rgba(37, 99, 235, 0.8), inset 0 0 15px rgba(37, 99, 235, 0.4);
+  }
 }
 
 body {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  background: radial-gradient(circle at 50% 50%, #0c1a4b 0%, #000000 100%);
+  color: rgb(var(--color-text-main));
 }
+
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {

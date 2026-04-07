@@ -1,33 +1,10 @@
-import React, { useState, useEffect } from 'react';
-import { User, Wallet, Wifi, Menu, Home, Send, ChevronUp, Palette } from 'lucide-react';
+import React from 'react';
+import { User, Wallet, Wifi, Menu, Home, Send, ChevronUp } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 
-const themes = [
-  { value: 'default', label: 'Default' },
-  { value: 'royal-white', label: 'Royal White' },
-  { value: 'midnight-gold', label: 'Midnight Gold' },
-];
 
 const GameRoom = ({ tableName, onBack }) => {
-  const { theme, setTheme } = useTheme();
-  const [showThemeToast, setShowThemeToast] = useState(false);
-  const [toastLabel, setToastLabel] = useState('');
-
-  const cycleTheme = () => {
-    const currentIdx = themes.findIndex((t) => t.value === theme);
-    const nextIdx = (currentIdx + 1) % themes.length;
-    const next = themes[nextIdx];
-    setTheme(next.value);
-    setToastLabel(next.label);
-    setShowThemeToast(true);
-  };
-
-  useEffect(() => {
-    if (showThemeToast) {
-      const timer = setTimeout(() => setShowThemeToast(false), 1500);
-      return () => clearTimeout(timer);
-    }
-  }, [showThemeToast]);
+  const { theme } = useTheme();
 
   return (
     <div className="h-full w-full bg-background text-foreground font-sans overflow-hidden flex flex-col select-none text-xs">
@@ -46,14 +23,8 @@ const GameRoom = ({ tableName, onBack }) => {
         </div>
         <div className="flex space-x-2 relative">
           <button className="p-1 border border-casino-gold rounded-md text-casino-gold hover:bg-casino-gold/10 bg-black/30"><Wifi className="w-4 h-4" /></button>
-          <button onClick={cycleTheme} className="p-1 border border-casino-gold rounded-md text-casino-gold hover:bg-casino-gold/10 bg-black/30" title={`Theme: ${themes.find(t => t.value === theme)?.label}`}><Palette className="w-4 h-4" /></button>
           <button className="p-1 border border-casino-gold rounded-md text-casino-gold hover:bg-casino-gold/10 bg-black/30"><Menu className="w-4 h-4" /></button>
           <button className="p-1 border border-casino-gold rounded-md text-casino-gold hover:bg-casino-gold/10 bg-black/30" onClick={onBack}><Home className="w-4 h-4" /></button>
-          {showThemeToast && (
-            <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 bg-casino-gold text-on-accent text-[10px] font-bold px-2 py-0.5 rounded-lg shadow-lg whitespace-nowrap z-50 animate-pulse">
-              {toastLabel}
-            </div>
-          )}
         </div>
       </div>
 
@@ -143,14 +114,8 @@ const GameRoom = ({ tableName, onBack }) => {
               <div className="hidden lg:flex flex-col w-[250px] gap-2 shrink-0">
                 <div className="flex justify-end space-x-2 relative">
                   <button className="p-2 border border-casino-gold/50 rounded text-casino-gold hover:bg-casino-gold/10 bg-casino-surface"><Wifi className="w-4 h-4" /></button>
-                  <button onClick={cycleTheme} className="p-2 border border-casino-gold/50 rounded text-casino-gold hover:bg-casino-gold/10 bg-casino-surface" title={`Theme: ${themes.find(t => t.value === theme)?.label}`}><Palette className="w-4 h-4" /></button>
                   <button className="p-2 border border-casino-gold/50 rounded text-casino-gold hover:bg-casino-gold/10 bg-casino-surface"><Menu className="w-4 h-4" /></button>
                   <button className="p-2 border border-casino-gold/50 rounded text-casino-gold hover:bg-casino-gold/10 bg-casino-surface" onClick={onBack}><Home className="w-4 h-4" /></button>
-                  {showThemeToast && (
-                    <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 bg-casino-gold text-on-accent text-[10px] font-bold px-2 py-0.5 rounded-lg shadow-lg whitespace-nowrap z-50 animate-pulse">
-                      {toastLabel}
-                    </div>
-                  )}
                 </div>
                 <div className="bg-casino-surface border border-white/10 rounded-md flex-1 p-2 flex flex-col justify-end relative">
                    <div className="absolute top-2 left-2 text-[10px] text-gray-400 space-y-1">
@@ -164,6 +129,7 @@ const GameRoom = ({ tableName, onBack }) => {
                 </div>
               </div>
            </div>
+
 
            {/* === BETTING BLOCKS ROW === */}
            <div className="flex-1 flex gap-0.5 lg:gap-1 lg:h-[40%]">

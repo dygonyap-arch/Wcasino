@@ -1,27 +1,26 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useEffect } from 'react';
 
 const ThemeContext = createContext();
 
 export const useTheme = () => useContext(ThemeContext);
 
 export const ThemeProvider = ({ children }) => {
-  const [theme, setTheme] = useState('default');
+  const theme = 'luxury-blue';
 
   useEffect(() => {
-    // Remove all theme classes first
-    document.documentElement.classList.remove('theme-royal-white', 'theme-midnight-gold');
+    // Add the luxury-blue theme class to the root element
+    document.documentElement.classList.add('theme-luxury-blue');
     
-    // Add the new theme class if it's not the default
-    if (theme === 'royal-white') {
-      document.documentElement.classList.add('theme-royal-white');
-    } else if (theme === 'midnight-gold') {
-      document.documentElement.classList.add('theme-midnight-gold');
-    }
-  }, [theme]);
+    // Cleanup if needed (though not strictly necessary if it's the only theme)
+    return () => {
+      document.documentElement.classList.remove('theme-luxury-blue');
+    };
+  }, []);
 
   return (
-    <ThemeContext.Provider value={{ theme, setTheme }}>
+    <ThemeContext.Provider value={{ theme }}>
       {children}
     </ThemeContext.Provider>
   );
 };
+

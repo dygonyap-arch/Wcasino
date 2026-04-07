@@ -5,8 +5,10 @@ import HeroBanner from './components/HeroBanner';
 import CategoryNav from './components/CategoryNav';
 import GameCard from './components/GameCard';
 import GameRoom from './pages/GameRoom';
+import { useTheme } from './context/ThemeContext';
 
 function App() {
+  const { theme } = useTheme();
   const [currentView, setCurrentView] = useState('lobby'); // 'lobby' | 'game'
   const [activeTable, setActiveTable] = useState(null);
 
@@ -42,7 +44,7 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground font-sans overflow-x-hidden flex items-center justify-center lg:py-10 lg:px-[100px]">
+    <div className="min-h-screen bg-transparent text-foreground font-sans overflow-x-hidden flex items-center justify-center lg:py-10 lg:px-[100px]">
       <div className="w-full max-w-[1920px] flex flex-col h-screen lg:h-[calc(100vh-80px)]">
         <Header />
         <div className="flex w-full flex-1 overflow-hidden mt-4 lg:mt-6">
@@ -73,5 +75,6 @@ function App() {
     </div>
   );
 }
+
 
 export default App;
